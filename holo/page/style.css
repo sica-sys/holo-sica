@@ -237,3 +237,7 @@ body.mode-bureau #visage{height:100%;margin:0}
 .ic.coupe{opacity:.45}
 .ic.coupe svg{stroke-dasharray:2 2}
 #mm-hermes,#mm-claude{display:flex;flex-direction:column;gap:8px}
+/* micro du mode compact (DICTER est caché en compact) */
+.micro-c{display:none}
+body.compact .micro-c{display:grid;place-items:center;width:46px;padding:0}
+.micro-c.ecoute{border-color:#ff7a3c;color:#ff9a66;background:#ff7a3c14}

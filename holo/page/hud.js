@@ -296,7 +296,7 @@
         case 'inserer': { const z = document.body.classList.contains('mode-bureau') ? $('b-q') : $('demande'); z.value = (z.value.trim() ? z.value.trimEnd() + '\n' : '') + d.texte + ' '; z.focus(); z.setSelectionRange(z.value.length, z.value.length); break; }
         case 'micro':
           if (!d.on) micro = -1; else micro = 0;
-          $('micro').classList.toggle('ecoute', !!d.on); $('b-micro').classList.toggle('ecoute', !!d.on);
+          $('micro').classList.toggle('ecoute', !!d.on); $('b-micro').classList.toggle('ecoute', !!d.on); $('c-micro').classList.toggle('ecoute', !!d.on);
           $('micro').lastChild.textContent = d.on ? 'ARRÊTER' : d.transcrit ? 'ÉCRITURE…' : 'DICTER';
           if (d.on) sys('je t’écoute : reclique pour arrêter');
           break;
@@ -459,6 +459,7 @@
   $('m-conv').onclick = () => modeBureau(false);
   $('b-form').addEventListener('submit', e => { e.preventDefault(); const q = $('b-q').value.trim(); if (!q) return; $('demande').value = q; $('b-q').value = ''; $('b-bulle').textContent = '…'; envoyer(); });
   $('b-micro').onclick = () => vers({ type: 'micro' });
+  $('c-micro').onclick = () => vers({ type: 'micro' });   // micro du mode compact
 
   changerEtat('ecoute'); majVoix(); journalVide();
   VISAGE.demarrer($('visage'));
