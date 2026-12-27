@@ -241,3 +241,7 @@ body.mode-bureau #visage{height:100%;margin:0}
 .micro-c{display:none}
 body.compact .micro-c{display:grid;place-items:center;width:46px;padding:0}
 .micro-c.ecoute{border-color:#ff7a3c;color:#ff9a66;background:#ff7a3c14}
+/* logo planète du mode compact (en haut à gauche) ; le chrono passe sous le bouton d'agrandissement pour ne plus chevaucher l'onde */
+.logo-c{display:none}
+body.compact .logo-c{display:block;position:absolute;top:8px;left:10px;width:32px;height:32px;z-index:3}
+body.compact .chrono{top:44px;bottom:auto;right:10px}

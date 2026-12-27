@@ -73,6 +73,21 @@
     }
     g.globalAlpha = 1; requestAnimationFrame(miniPlanete);
   }
+  // mode compact : le logo planète en haut à gauche, toujours jaune ; il tourne plus vite quand Holo réfléchit
+  let logoTourne = false, logoAngle = 0, logoAvant = 0;
+  function logoCompact(t) {
+    if (!document.body.classList.contains('compact')) { logoTourne = false; return; }
+    const g = $('logo-c').getContext('2d'), N = 90, R = 27, dt = Math.min(50, t - (logoAvant || t)); logoAvant = t;
+    logoAngle += dt * (etat === 'reflechit' && !endormi ? 0.0024 : 0.0005);
+    g.clearRect(0, 0, 64, 64); g.fillStyle = '#f5c56b';
+    for (let i = 0; i < N; i++) {
+      const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996 + logoAngle, inc = 0.38;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r, y2 = y * Math.cos(inc) - z * Math.sin(inc), z2 = y * Math.sin(inc) + z * Math.cos(inc);
+      const d = (z2 + 1) / 2; g.globalAlpha = 0.2 + 0.8 * d;
+      g.beginPath(); g.arc(32 + x * R, 32 - y2 * R, 0.9 + d * 1.8, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1; requestAnimationFrame(logoCompact);
+  }
   setInterval(() => {
     if (!endormi && etat === 'ecoute' && !joue && performance.now() - derniere > VEILLE_MS) { endormi = true; VISAGE.veille = 1; afficherEtat(); }
   }, 2000);
@@ -300,7 +315,7 @@
           $('micro').lastChild.textContent = d.on ? 'ARRÊTER' : d.transcrit ? 'ÉCRITURE…' : 'DICTER';
           if (d.on) sys('je t’écoute : reclique pour arrêter');
           break;
-        case 'compact': document.body.classList.toggle('compact', d.on); ouvrirMenu(false); break;
+        case 'compact': document.body.classList.toggle('compact', d.on); ouvrirMenu(false); if (d.on && !logoTourne) { logoTourne = true; logoAvant = 0; requestAnimationFrame(logoCompact); } break;
         case 'cpu': $('s-cpu').textContent = d.v + ' %'; $('s-cpu-barre').style.width = d.v + '%'; break;
         case 'sys': sys(d.texte); break;
         case 'bureau': rendreBureau(d); break;
