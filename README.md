@@ -7,6 +7,8 @@ Tu lui écris (ou tu lui dictes), il répond avec l'IA de ton choix et lit sa r�
 
 ![Holo en mode bureau](captures/bureau.png)
 
+![Holo en mode compact : à l'écoute, réfléchit, parle](captures/compact.png)
+
 *Captures faites avec des données d'exemple.*
 
 ## Ce qu'il sait faire
@@ -19,7 +21,7 @@ Tu lui écris (ou tu lui dictes), il répond avec l'IA de ton choix et lit sa r�
 - **Mode BUREAU** : agenda (khal), tâches, notes, météo, Pomodoro, état du PC.
 - **VISION** : Holo lit, en lecture seule, la fenêtre que tu choisis (grâce à l'accessibilité, avec Touchpoint).
 - **Actions** : joindre un fichier, envoyer le texte surligné, faire une capture d'écran (Holo se cache pendant la sélection).
-- **Mode compact** : une petite tête dans un coin de l'écran, visible sur tous les bureaux.
+- **Mode compact** : une petite tête dans un coin de l'écran, visible sur tous les bureaux, avec un bouton micro et le logo planète qui tourne plus vite quand Holo réfléchit.
 - Mise en veille en forme de planète, historique des conversations.
 
 ## Installation
