@@ -74,7 +74,8 @@ Modèle complet : [`config.exemple.json`](config.exemple.json).
 
 - Holo ne lit jamais le presse-papiers (il peut contenir des mots de passe) : SÉLECTION prend seulement le texte surligné.
 - VISION ne fait que lire, et seulement la fenêtre affichée. Son contenu est donné aux modèles gratuits ou locaux, pas à Claude.
-- Avec Claude, Holo peut seulement lire et chercher : aucune modification de fichier, aucune commande.
+- Avec Claude, Holo peut seulement lire et chercher sur le web : aucune modification, aucune commande, pas de lecture de pages web (WebFetch), et jamais les dossiers de secrets (`~/.ssh`, `~/.gnupg`, fichiers `.env`…).
+- Hermes est lancé sans ses outils (ni terminal, ni fichiers, ni exécution de code) : le contenu lu par VISION est marqué comme des données, jamais comme des ordres.
 - Les conversations restent sur ton PC (`~/.local/state/assistant-hud.json`).
 
 ## Crédits et licences
