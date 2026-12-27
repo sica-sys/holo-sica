@@ -1,0 +1,24 @@
+{
+  "nom": "toi",
+  "couleur": "auto",
+  "ville": "", "latitude": null, "longitude": null,
+  "dossier_notes": "~/Notes",
+  "fichier_taches": "",
+  "pomodoro": {"commande": "", "etat": ""},
+  "voicebox": "http://127.0.0.1:17493",
+  "profil_voix": "",
+  "langue": "fr",
+  "dictee_modele": "small",
+  "ollama": "http://127.0.0.1:11434",
+  "modeles": {
+    "gratuit": {
+      "gemma": {"nom": "Gemma 3 4B", "desc": "sur ton PC · marche sans Internet", "ollama": "gemma3:4b"},
+      "qwen": {"nom": "Qwen Coder 7B", "desc": "sur ton PC · commandes et code, plus lent", "ollama": "qwen2.5-coder:7b"}
+    },
+    "claude": {
+      "opus": {"nom": "Opus", "desc": "le plus fort · code, analyse"},
+      "sonnet": {"nom": "Sonnet", "desc": "rapide et solide · le bon choix au quotidien"},
+      "haiku": {"nom": "Haiku", "desc": "le plus rapide · consomme le moins"}
+    }
+  }
+}
