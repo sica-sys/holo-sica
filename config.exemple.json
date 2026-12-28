@@ -7,6 +7,8 @@
   "pomodoro": {"commande": "", "etat": ""},
   "voicebox": "http://127.0.0.1:17493",
   "profil_voix": "",
+  "piper": {"dossier": "~/.local/share/piper-voices", "python": "", "voix": {}},
+  "sujets": {"Cuisine": "recette|gateau|four"},
   "langue": "fr",
   "dictee_modele": "small",
   "ollama": "http://127.0.0.1:11434",

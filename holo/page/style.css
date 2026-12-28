@@ -43,6 +43,10 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0
 .anneaux{position:absolute;height:calc(100% - 40px);aspect-ratio:1;top:8px;left:50%;transform:translateX(-50%)}
 #arc{transform-origin:260px 250px}
 #visage{position:relative;height:calc(100% - 110px);aspect-ratio:760/900;margin-top:-50px}
+#visage[data-forme=tourbillon],#visage[data-forme=cercle]{aspect-ratio:1/1;max-width:100%}
+.anneaux{transition:opacity .5s}
+body.forme-libre .anneaux{opacity:.35}
+.menu-forme .mp-liste{grid-template-columns:repeat(3,minmax(0,1fr))}
 .balai{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(transparent,color-mix(in srgb,var(--acc) 8%,transparent),transparent);pointer-events:none;animation:balaye 4s linear infinite}
 @keyframes balaye{from{transform:translateY(-100%)}to{transform:translateY(400%)}}
 .etat-bas{position:absolute;bottom:62px;font:700 18px 'Chakra Petch',sans-serif;letter-spacing:6px;color:var(--etat)}
@@ -80,6 +84,12 @@ textarea{resize:none;width:100%;padding:12px;border-radius:10px;border:1px solid
 .envoyer:hover{filter:brightness(1.12)}
 .bascule{height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--bord2);background:#0a2128;color:#afe3e8;font:600 13px 'Chakra Petch',sans-serif;letter-spacing:1px}
 .bascule[aria-pressed=false]{color:#4f8a90;border-color:var(--bord)}
+/* bouton WEB : allumé = bien visible ; pâle = pas pour ce modèle. Le globe seul en mode compact, faute de place */
+.web svg{display:none}.ic.web svg{display:block}
+.web[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 24%,#0a2128);color:#fff}
+.ic.web[aria-pressed=false]{opacity:.6}
+.web.indispo{opacity:.35}
+.adresse{color:var(--acc);text-decoration:underline;cursor:pointer}
 .stop{height:46px;padding:0 14px;border-radius:10px;border:1px solid #ff7a3c;background:transparent;color:#ff9a66;font:600 13px 'Chakra Petch',sans-serif;letter-spacing:1px}
 .stop:hover{background:#ff7a3c22}
 
@@ -95,6 +105,9 @@ nav{display:flex;justify-content:center;gap:14px;flex:none}
 .boite p{margin:0 0 16px;font-size:16px}
 
 @media (prefers-reduced-motion: reduce){.balai{animation:none}}
+/* reflet : saccadé très finement quand Holo attend, arrêté quand il prépare la voix (sinon toute la page est redessinée 60 fois par seconde) */
+body.attend .balai{animation-timing-function:steps(40)}
+body.prepare .balai,body.prepare .liens *{animation-play-state:paused}
 
 /* ---- v2 : modèle, activité, actions rapides ---- */
 .modele{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--bord2);background:#0a2128;color:#e6f7f8;font:500 14px Inter,sans-serif}
@@ -148,10 +161,16 @@ body.compact textarea{padding:8px;font-size:14px}
 body.compact .etat-bas{bottom:40px;font-size:14px}
 body.compact .onde{bottom:10px}
 body.compact #visage{height:calc(100% - 70px);margin-top:-30px}
+body.compact #visage[data-forme=tourbillon],body.compact #visage[data-forme=cercle]{height:calc(100% - 10px);margin-top:-28px}
 .sortir-compact{display:none}
 body.compact .sortir-compact{display:grid;position:absolute;top:8px;right:8px;z-index:3}
 .sys div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.compact .envoyer{letter-spacing:1px}
+body.compact .boutons{gap:6px}
+body.compact .bascule,body.compact .stop{padding:0 8px;letter-spacing:.5px}
+body.compact .bascule.web{display:grid;place-items:center;width:40px;padding:0;flex:none}
+body.compact .bascule.web svg{display:block}
+body.compact .bascule.web span{display:none}
 .chrono{position:absolute;right:18px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:600 11px 'Chakra Petch',sans-serif;letter-spacing:2px;color:var(--titre)}
 .chrono b{font:700 20px 'JetBrains Mono','JetBrainsMono Nerd Font',monospace;letter-spacing:0;color:var(--etat)}
 body.compact .chrono{right:10px;bottom:30px}
@@ -239,7 +258,7 @@ body.mode-bureau #visage{height:100%;margin:0}
 #mm-hermes,#mm-claude{display:flex;flex-direction:column;gap:8px}
 /* micro du mode compact (DICTER est caché en compact) */
 .micro-c{display:none}
-body.compact .micro-c{display:grid;place-items:center;width:46px;padding:0}
+body.compact .micro-c{display:grid;place-items:center;width:40px;padding:0;flex:none}
 .micro-c.ecoute{border-color:#ff7a3c;color:#ff9a66;background:#ff7a3c14}
 /* logo planète du mode compact (en haut à gauche) ; le chrono passe sous le bouton d'agrandissement pour ne plus chevaucher l'onde */
 .logo-c{display:none}

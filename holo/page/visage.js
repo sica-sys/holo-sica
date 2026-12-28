@@ -74,7 +74,8 @@ const VISAGE = {
       for (const c of voisins[a]) if (c > b && voisins[b].has(c)) { const m2 = mil.get(cle(a, c)), m3 = mil.get(cle(b, c)); A2.push(m, m2, m2, m3, m3, m); } }
     this.A2 = A2; this.NP = 468 + nA;
     // en veille complète on dessine 1 image sur 4 : le processeur se repose aussi
-    const pas = t => { if (!(this.disp > 0.98 && this.image++ % 4)) this.dessiner(reduit ? 0 : t); requestAnimationFrame(pas); };
+    // « cadence » (en ms, réglée par hud.js) : temps minimum entre deux images quand Holo attend
+    let vue = 0; const pas = t => { if (!(this.disp > 0.98 && this.image++ % 4) && t - vue >= (this.cadence || 0) - 4) { vue = t; this.dessiner(reduit ? 0 : t); } requestAnimationFrame(pas); };
     requestAnimationFrame(pas);
   },
 

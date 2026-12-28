@@ -5,6 +5,12 @@ Tu lui écris (ou tu lui dictes), il répond avec l'IA de ton choix et lit sa r�
 
 ![Holo en conversation](captures/conversation.png)
 
+![Holo avec la forme Cercle, en train de parler](captures/cercle.png)
+
+![La forme Cercle : à l'écoute, réfléchit, parle, en veille](captures/cercle-etats.png)
+
+![La mémoire en graphe, dans les réglages](captures/memoire.png)
+
 ![Holo en mode bureau](captures/bureau.png)
 
 ![Holo en mode compact : à l'écoute, réfléchit, parle](captures/compact.png)
@@ -14,22 +20,25 @@ Tu lui écris (ou tu lui dictes), il répond avec l'IA de ton choix et lit sa r�
 ## Ce qu'il sait faire
 
 - **Visage 3D** : maillage de 1 833 points (d'après MediaPipe), 8 émotions façon FACS, regard qui suit la souris, bouche qui bouge avec la voix.
+- **3 formes au choix** (bouton FORME, ou double-clic au centre) : **Visage**, **Tourbillon** (un anneau d'étincelles qui jaillissent avec la voix) et **Cercle** (un voile de lumière autour d'une planète, qui devient galaxie en veille).
 - **Cerveau holographique** : un vrai modèle de cerveau en points lumineux, qui « respire » lentement ; des neurones s'allument comme un graphe quand il réfléchit.
 - **5 personnalités** : Calme, Prof, Copain, Coach, Taquin. Chacune a son ton et ses propres mouvements de tête.
 - **IA au choix** : modèles gratuits sur ton PC (Ollama), Hermes, ou Claude (Claude Code).
-- **Voix** : lecture à voix haute avec [Voicebox](https://github.com/jamiepine/voicebox) ; **dictée** avec faster-whisper.
+- **Interrupteur WEB** : Hermes peut chercher sur Internet et donner l'adresse de sa source (un clic l'ouvre dans ton navigateur). Toujours éteint à l'ouverture.
+- **Voix** : lecture à voix haute avec [Piper](https://github.com/OHF-Voice/piper1-gpl) (léger, rapide, rien à garder ouvert) ou [Voicebox](https://github.com/jamiepine/voicebox) (voix plus riches, plus lentes sans carte graphique). RÉPÉTER rejoue la réponse tout de suite ; **dictée** avec faster-whisper.
 - **Mode BUREAU** : agenda (khal), tâches, notes, météo, Pomodoro, état du PC.
 - **VISION** : Holo lit, en lecture seule, la fenêtre que tu choisis (grâce à l'accessibilité, avec Touchpoint).
-- **Actions** : joindre un fichier, envoyer le texte surligné, faire une capture d'écran (Holo se cache pendant la sélection).
+- **Actions** : joindre un fichier (bouton ou glisser-déposer ; les IA gratuites reçoivent le contenu des fichiers texte, Claude les ouvre lui-même), envoyer le texte surligné, faire une capture d'écran (Holo se cache pendant la sélection).
 - **Mode compact** : une petite tête dans un coin de l'écran, visible sur tous les bureaux, avec un bouton micro et le logo planète qui tourne plus vite quand Holo réfléchit.
-- Mise en veille en forme de planète, historique des conversations.
+- Mise en veille en forme de planète.
+- Réglages (roue dentée) : la mémoire en graphe cliquable (sujets, questions, notes de Hermes), l'historique, et l'effacement à la carte. Le tri par sujet se fait sur le PC, sans IA ; tu peux ajouter tes sujets dans la config (rubrique `sujets`). Effacer une question enlève aussi la copie que Hermes en garde ; Claude Code, lui, garde ses propres conversations dans `~/.claude`.
 
 ## Installation
 
 Il te faut Linux avec Wayland (testé sur Hyprland, Pop!_OS), Python 3 et WebKitGTK.
 
 ```sh
-sudo apt install python3-gi gir1.2-webkit2-4.1 grim slurp wl-clipboard
+sudo apt install python3-gi gir1.2-webkit2-4.1 grim slurp wl-clipboard pulseaudio-utils
 git clone https://github.com/sica-sys/holo-sica.git
 cd holo-sica
 ./install.sh
@@ -44,10 +53,21 @@ Options (tout marche sans elles, la fonction correspondante est juste absente) :
 |---|---|
 | Une IA gratuite sur ton PC | [Ollama](https://ollama.com), puis `ollama pull gemma3:4b` |
 | Claude | [Claude Code](https://claude.com/claude-code) (utilise ton abonnement) |
-| La voix | [Voicebox](https://github.com/jamiepine/voicebox) ouvert sur `http://127.0.0.1:17493` |
+| La voix (conseillé) | Piper : voir juste en dessous |
+| D'autres voix (facultatif) | [Voicebox](https://github.com/jamiepine/voicebox) ouvert sur `http://127.0.0.1:17493` ; fermé, Holo passe tout seul à Piper |
 | DICTER | `pip install --user faster-whisper` |
 | VISION | `pip install --user touchpoint-py` |
 | L'agenda | `khal` |
+
+La voix avec Piper, sans `sudo` (une voix pèse environ 60 Mo) :
+
+```sh
+python3 -m venv ~/.local/opt/piper
+~/.local/opt/piper/bin/pip install piper-tts
+~/.local/opt/piper/bin/python -m piper_tts.download_voices --download-dir ~/.local/share/piper-voices fr_FR-siwis-medium
+```
+
+Relance Holo : la voix apparaît dans CHANGER DE VOIX. Autres voix françaises : `fr_FR-tom-medium`, `fr_FR-upmc-medium` (Jessica et Pierre)… Chaque voix a sa propre licence, indiquée sur sa page.
 
 Raccourci conseillé pour Hyprland :
 
@@ -68,16 +88,43 @@ Modèle complet : [`config.exemple.json`](config.exemple.json).
 | `dossier_notes` | dossier de notes Markdown (`.md`) |
 | `fichier_taches` | fichier JSON de tâches : `[{"texte": "Relire le CV", "fait": false}]` |
 | `pomodoro` | `commande` de ton minuteur (`start 25 5 15`, `pause`, `stop`) et son fichier `etat` JSON |
-| `voicebox`, `profil_voix`, `langue` | la voix |
+| `piper` | `dossier` des voix, `python` où Piper est installé (vide = `~/.local/opt/piper`), `voix` à garder et leur nom : `{"fr_FR-upmc-medium#1": "Pierre"}` (vide = toutes) |
+| `voicebox`, `profil_voix`, `langue` | adresse de Voicebox, voix préférée, langue |
 | `dictee_modele` | modèle faster-whisper (`base`, `small`…) |
 | `modeles` | le menu MODÈLE : colonne `gratuit` (`"ollama": "nom-du-modèle"` ou `"hermes": [options]`) et colonne `claude` |
+
+## Comment c'est rangé
+
+```
+holo/
+├── assistant.py        la fenêtre, les messages avec la page, l'état enregistré
+├── config.py           les réglages (config.json) et ce qui en découle
+├── cerveau.py          les IA : Ollama, Hermes, Claude Code
+├── voix.py             choisir une voix et fabriquer le son (Voicebox, Piper)
+├── lecteur_voix.py     jouer le son
+├── piper_voix.py       service Piper, lancé à part
+├── memoire.py          sujets du graphe, historique, effacement
+├── bureau.py           agenda, notes, météo, Pomodoro, fenêtre choisie
+├── vision_lecteur.py   lire le contenu d'une fenêtre, lancé à part
+├── saisie.py           sélection, capture, fichier, dictée
+├── fichiers.py         lire un fichier texte joint, et ce qui est interdit
+└── page/
+    ├── index.html      la structure
+    ├── style.css, reglages.css                 l'apparence
+    ├── hud.js, reglages.js                     les boutons, les messages, la mémoire
+    └── visage.js, formes.js, cerveau.js        les hologrammes
+```
+
+Python et la page se parlent par petits messages : la page appelle `vers({type: …})`, Python répond avec `envoyer(type=…)`.
 
 ## Vie privée
 
 - Holo ne lit jamais le presse-papiers (il peut contenir des mots de passe) : SÉLECTION prend seulement le texte surligné.
 - VISION ne fait que lire, et seulement la fenêtre affichée. Son contenu est donné aux modèles gratuits ou locaux, pas à Claude.
 - Avec Claude, Holo peut seulement lire et chercher sur le web : aucune modification, aucune commande, pas de lecture de pages web (WebFetch), et jamais les dossiers de secrets (`~/.ssh`, `~/.gnupg`, fichiers `.env`…).
-- Hermes est lancé sans ses outils (ni terminal, ni fichiers, ni exécution de code) : le contenu lu par VISION est marqué comme des données, jamais comme des ordres.
+- Avec l'interrupteur WEB allumé, Hermes reçoit un seul outil : la recherche (des résultats, jamais l'ouverture d'une page). Holo ne lui donne alors ni ton prénom, ni ta fenêtre, ni ton agenda, ni tes notes, ni les messages écrits sans le web, et coupe la mémoire de Hermes : ces infos ne peuvent pas partir dans une recherche. Ce que tu écris toi-même dans ta question, si.
+- Interrupteur WEB éteint, Hermes est lancé sans ses outils (ni terminal, ni fichiers, ni exécution de code) : le contenu lu par VISION est marqué comme des données, jamais comme des ordres.
+- Fichiers joints : Holo lit seulement les fichiers texte que tu joins toi-même, jamais une adresse trouvée dans un texte. Il refuse les fichiers de secrets (clés, `.env`, coffres, historiques…) et remplace par `•••` les mots de passe et les clés qu'il reconnaît dans un fichier ordinaire. Ce tri ne peut pas tout reconnaître : ne joins pas un fichier sensible. Avec un modèle Ollama, le contenu reste sur ton PC ; avec un modèle en ligne, il part chez lui. Rien n'est lu quand WEB est allumé.
 - Les conversations restent sur ton PC (`~/.local/state/assistant-hud.json`).
 
 ## Crédits et licences

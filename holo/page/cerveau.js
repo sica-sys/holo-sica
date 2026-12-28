@@ -65,7 +65,8 @@ const CERVEAU = (() => {
     const gr = g.createRadialGradient(m, m, 0, m, m, m); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, coul); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = gr; g.fillRect(0, 0, taille, taille); return c; };
   let sprites = null, couleurSprites = '';
-  const buf = document.createElement('canvas'), bg = buf.getContext('2d'), petit1 = document.createElement('canvas'), petit2 = document.createElement('canvas');
+  const buf = document.createElement('canvas'), bg = buf.getContext('2d', { willReadFrequently: true }), petit1 = document.createElement('canvas'), petit2 = document.createElement('canvas');
+  // willReadFrequently : le tampon reste côté processeur ; avec des milliers de petits points, WebKitGTK va 3 fois plus vite ainsi (mesuré)
   let tPrec = 0, image = 0;
 
   /* dessiner(g, opts) : g = contexte du canevas ; opts.proj(x,y,z) → [écranX, écranY, profondeur 0..1, échelle px]

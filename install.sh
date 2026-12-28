@@ -20,16 +20,17 @@ fi
 echo "== Vérification des outils"
 manque=()
 python3 -c 'import gi; gi.require_version("WebKit2", "4.1")' 2>/dev/null || manque+=("python3-gi gir1.2-webkit2-4.1")
-for c in grim slurp wl-paste; do command -v "$c" >/dev/null || manque+=("$c"); done
+for c in grim slurp wl-paste pacat; do command -v "$c" >/dev/null || manque+=("$c"); done
 if ((${#manque[@]})); then
   echo "Il manque : ${manque[*]}"
   echo "Sur Debian / Ubuntu / Pop!_OS, installe-les avec :"
-  echo "  sudo apt install python3-gi gir1.2-webkit2-4.1 grim slurp wl-clipboard"
+  echo "  sudo apt install python3-gi gir1.2-webkit2-4.1 grim slurp wl-clipboard pulseaudio-utils"
   echo "Puis relance ./install.sh"
   exit 1
 fi
 python3 -c 'import touchpoint' 2>/dev/null || echo "Optionnel : VISION (lire la fenêtre choisie) → pip install --user touchpoint-py"
 python3 -c 'import faster_whisper' 2>/dev/null || echo "Optionnel : DICTER → pip install --user faster-whisper"
+[[ -x "$HOME/.local/opt/piper/bin/python" ]] || command -v piper >/dev/null || echo "Optionnel : la voix → Piper (3 commandes dans le README)"
 command -v ollama >/dev/null || echo "Optionnel : modèles gratuits sur ton PC → https://ollama.com puis : ollama pull gemma3:4b"
 command -v claude >/dev/null || echo "Optionnel : Claude → Claude Code (https://claude.com/claude-code)"
 
