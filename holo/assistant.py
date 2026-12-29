@@ -16,7 +16,8 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("WebKit2", "4.1")
 from gi.repository import GLib, Gtk, WebKit2
 
-import memoire
+import barre, memoire
+from barre import Barre
 from config import ICI, CACHE, CONFIG, NOM, MODELES, EFFORTS, couleur_cava
 from bureau import Bureau
 from cerveau import Cerveau, PERSOS
@@ -36,7 +37,7 @@ def lire_etat():
         return {}
 
 
-class Assistant(Cerveau, Voix, Bureau, Saisie):
+class Assistant(Cerveau, Voix, Bureau, Saisie, Barre):
     def __init__(self):
         self.etat = {"cerveau": "hermes", "voix": True, "profil": CONFIG.get("profil_voix", ""), "journal": [],
                      "modele_hermes": next(iter(MODELES["hermes"]), ""), "modele_claude": next(iter(MODELES["claude"]), ""), "effort": "high", "archives": []}
@@ -73,6 +74,7 @@ class Assistant(Cerveau, Voix, Bureau, Saisie):
         self.vue.load_uri("file://" + os.path.join(ICI, "page", "index.html"))
         self.fen.add(self.vue)
         self.fen.show_all()
+        self.preparer_barre()
         GLib.timeout_add_seconds(2, self.cpu)
 
     def envoyer(self, **d):
@@ -112,6 +114,7 @@ class Assistant(Cerveau, Voix, Bureau, Saisie):
         elif t == "voix":
             self.etat["voix"] = bool(d.get("on")); self.sauver()
             if not self.etat["voix"]: self.vider_voix()
+            self.cocher_voix()
         elif t == "web":
             self.web = bool(d.get("on")) and self.web_possible(); self.envoyer_web()
         elif t == "lien":
@@ -158,7 +161,7 @@ class Assistant(Cerveau, Voix, Bureau, Saisie):
         elif t == "plein":
             (self.fen.unfullscreen if d.get("sortir") else self.fen.fullscreen)()
         elif t == "fermer":
-            self.fen.destroy()
+            self.fermer_fenetre()
 
     def envoyer_config(self):
         self.envoyer(type="config", voix=self.etat["voix"], couleur=couleur_cava(), journal=self.etat["journal"][-60:],
@@ -225,6 +228,7 @@ class Assistant(Cerveau, Voix, Bureau, Saisie):
             if pin != self.compact: self.hypr("pin", f"address:{adr}")
 
     def quitter(self, *_):
+        self.fermer_barre()
         if self.micro: self.micro.terminate()
         if self.piper: self.piper.kill()
         self.arreter(silence=True)
@@ -233,6 +237,7 @@ class Assistant(Cerveau, Voix, Bureau, Saisie):
 
 
 if __name__ == "__main__":
+    if barre.deja_ouvert(): sys.exit()   # Holo tourne déjà (peut-être caché) : il vient de se montrer
     os.makedirs(CACHE, exist_ok=True)
     _log = open(os.path.join(CACHE, "holo.log"), "a", buffering=1)
     sys.stderr = _log; os.dup2(_log.fileno(), 2)

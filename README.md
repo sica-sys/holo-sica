@@ -28,6 +28,7 @@ Tu lui écris (ou tu lui dictes), il répond avec l'IA de ton choix et lit sa r�
 - **Voix** : lecture à voix haute avec [Piper](https://github.com/OHF-Voice/piper1-gpl) (léger, rapide, rien à garder ouvert) ou [Voicebox](https://github.com/jamiepine/voicebox) (voix plus riches, plus lentes sans carte graphique). RÉPÉTER rejoue la réponse tout de suite ; **dictée** avec faster-whisper.
 - **Mode BUREAU** : agenda (khal), tâches, notes, météo, Pomodoro, état du PC.
 - **VISION** : Holo lit, en lecture seule, la fenêtre que tu choisis (grâce à l'accessibilité, avec Touchpoint).
+- **Icône dans la barre** : tant que Holo est ouvert, sa planète apparaît avec les autres icônes ; fermer la fenêtre le laisse en arrière-plan, et seul « Quitter Holo » dans son menu l'arrête (paquet `gir1.2-ayatanaappindicator3-0.1`, facultatif).
 - **Actions** : joindre un fichier (bouton ou glisser-déposer ; les IA gratuites reçoivent le contenu des fichiers texte, Claude les ouvre lui-même), envoyer le texte surligné, faire une capture d'écran (Holo se cache pendant la sélection).
 - **Mode compact** : une petite tête dans un coin de l'écran, visible sur tous les bureaux, avec un bouton micro et le logo planète qui tourne plus vite quand Holo réfléchit.
 - Mise en veille en forme de planète.
@@ -107,6 +108,7 @@ holo/
 ├── bureau.py           agenda, notes, météo, Pomodoro, fenêtre choisie
 ├── vision_lecteur.py   lire le contenu d'une fenêtre, lancé à part
 ├── saisie.py           sélection, capture, fichier, dictée
+├── barre.py            icône dans la barre et son menu
 ├── fichiers.py         lire un fichier texte joint, et ce qui est interdit
 └── page/
     ├── index.html      la structure

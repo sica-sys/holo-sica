@@ -28,6 +28,7 @@ if ((${#manque[@]})); then
   echo "Puis relance ./install.sh"
   exit 1
 fi
+python3 -c 'import gi; gi.require_version("AyatanaAppIndicator3", "0.1")' 2>/dev/null || echo "Optionnel : l'icône dans la barre → sudo apt install gir1.2-ayatanaappindicator3-0.1"
 python3 -c 'import touchpoint' 2>/dev/null || echo "Optionnel : VISION (lire la fenêtre choisie) → pip install --user touchpoint-py"
 python3 -c 'import faster_whisper' 2>/dev/null || echo "Optionnel : DICTER → pip install --user faster-whisper"
 [[ -x "$HOME/.local/opt/piper/bin/python" ]] || command -v piper >/dev/null || echo "Optionnel : la voix → Piper (3 commandes dans le README)"
