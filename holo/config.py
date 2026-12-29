@@ -10,6 +10,7 @@ DEFAUT = {   # tout ce qui change d'une personne à l'autre ; ~/.config/holo/con
     "ville": "", "latitude": None, "longitude": None,   # météo (open-meteo.com, gratuit, sans clé) ; vide = pas de météo
     "dossier_notes": "~/Notes",                    # dernières notes Markdown (.md)
     "fichier_taches": "",                          # JSON : [{"texte": "...", "fait": false}, …] ; vide = pas de tâches
+    "memoire_commune": [],                         # commande qui rend des infos sur toi, la question est ajoutée à la fin ; vide = rien
     "pomodoro": {"commande": "", "etat": ""},      # minuteur externe : « commande start 25 5 15 | pause | stop » et son fichier d'état JSON
     "voicebox": "http://127.0.0.1:17493",          # voix (Voicebox) ; laisse tel quel si tu ne l'as pas
     "profil_voix": "",                             # id de la voix préférée (sinon la première)

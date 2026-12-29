@@ -214,6 +214,16 @@
     return p.niveaux[Math.floor((m - p.debut) / p.pas)] || 0;
   }
   function taire() { phrases = []; voixAttendue = false; }
+  // anneau du Pomodoro autour de l'hologramme : python donne l'état toutes les 2 s, la page décompte entre deux
+  let pomo = null;
+  function anneau(d) { pomo = d.actif ? Object.assign(d, { recu: performance.now() }) : null; dessinerAnneau(); }
+  function dessinerAnneau() {
+    const g = $('pomo-anneau'); g.style.display = pomo ? '' : 'none'; if (!pomo) return;
+    const reste = Math.max(0, Math.round(pomo.reste - (pomo.pause ? 0 : (performance.now() - pomo.recu) / 1000))), pause = /pause/i.test(pomo.phase);
+    g.classList.toggle('repos', pause); $('pomo-reste').style.strokeDasharray = `${1244 * Math.min(1, reste / pomo.duree)} 1244`;
+    $('pomo-texte').textContent = (pause ? 'PAUSE ' : 'TRAVAIL ') + String(Math.floor(reste / 60)).padStart(2, '0') + ':' + String(reste % 60).padStart(2, '0') + (pomo.pause ? ' ❚❚' : '');
+  }
+  setInterval(() => pomo && dessinerAnneau(), 500);
   const barres = [];
   for (let i = 0; i < 48; i++) { const s = document.createElement('span'); $('onde').appendChild(s); barres.push(s); }
   let ondeVue = 0;
@@ -323,6 +333,7 @@
           if (d.on) sys('je t’écoute : reclique pour arrêter');
           break;
         case 'compact': document.body.classList.toggle('compact', d.on); ouvrirMenu(false); if (d.on && !logoTourne) { logoTourne = true; logoAvant = 0; requestAnimationFrame(logoCompact); } break;
+        case 'pomo': anneau(d); break;
         case 'cpu': $('s-cpu').textContent = d.v + ' %'; $('s-cpu-barre').style.width = d.v + '%'; break;
         case 'sys': sys(d.texte); break;
         case 'bureau': rendreBureau(d); break;

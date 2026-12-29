@@ -27,6 +27,8 @@ Tu lui écris (ou tu lui dictes), il répond avec l'IA de ton choix et lit sa r�
 - **Interrupteur WEB** : Hermes peut chercher sur Internet et donner l'adresse de sa source (un clic l'ouvre dans ton navigateur). Toujours éteint à l'ouverture.
 - **Voix** : lecture à voix haute avec [Piper](https://github.com/OHF-Voice/piper1-gpl) (léger, rapide, rien à garder ouvert) ou [Voicebox](https://github.com/jamiepine/voicebox) (voix plus riches, plus lentes sans carte graphique). RÉPÉTER rejoue la réponse tout de suite ; **dictée** avec faster-whisper.
 - **Mode BUREAU** : agenda (khal), tâches, notes, météo, Pomodoro, état du PC.
+- **Anneau Pomodoro** : quand ton minuteur tourne, un anneau se vide autour de l'hologramme (doré en pause).
+- **Mémoire commune** (option) : Holo peut recevoir des infos sur toi depuis ton propre programme, jamais quand le WEB est allumé.
 - **VISION** : Holo lit, en lecture seule, la fenêtre que tu choisis (grâce à l'accessibilité, avec Touchpoint).
 - **Icône dans la barre** : tant que Holo est ouvert, sa planète apparaît avec les autres icônes ; fermer la fenêtre le laisse en arrière-plan, et seul « Quitter Holo » dans son menu l'arrête (paquet `gir1.2-ayatanaappindicator3-0.1`, facultatif).
 - **Actions** : joindre un fichier (bouton ou glisser-déposer ; les IA gratuites reçoivent le contenu des fichiers texte, Claude les ouvre lui-même), envoyer le texte surligné, faire une capture d'écran (Holo se cache pendant la sélection).
@@ -85,6 +87,7 @@ Modèle complet : [`config.exemple.json`](config.exemple.json).
 | `nom` | ton prénom : Holo t'appelle comme ça |
 | `couleur` | `"auto"` = la couleur la plus vive de Cava, sinon une couleur comme `"#33a8b3"` |
 | `ville`, `latitude`, `longitude` | la météo ([open-meteo.com](https://open-meteo.com), gratuit, sans clé) |
+| `memoire_commune` | commande qui rend des infos sur toi ; Holo ajoute ta question à la fin (`["python3", "~/ma-memoire.py"]`). Jamais utilisée avec le WEB |
 | `dossier_notes` | dossier de notes Markdown (`.md`) |
 | `fichier_taches` | fichier JSON de tâches : `[{"texte": "Relire le CV", "fait": false}]` |
 | `pomodoro` | `commande` de ton minuteur (`start 25 5 15`, `pause`, `stop`) et son fichier `etat` JSON |

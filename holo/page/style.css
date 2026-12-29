@@ -46,6 +46,14 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0
 #visage[data-forme=tourbillon],#visage[data-forme=cercle]{aspect-ratio:1/1;max-width:100%}
 .anneaux{transition:opacity .5s}
 body.forme-libre .anneaux{opacity:.35}
+body.forme-libre .anneaux:has(#pomo-anneau:not([style*=none])){opacity:.85}
+#pomo-anneau circle{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round}
+#pomo-anneau .fond{stroke-opacity:.16}
+#pomo-anneau text{fill:var(--acc);font:700 19px 'JetBrains Mono','JetBrainsMono Nerd Font',monospace;letter-spacing:1px}
+#pomo-anneau text{paint-order:stroke;stroke:#071c24;stroke-width:9px}
+body:has(#pomo-anneau:not([style*=none])) .coin{visibility:hidden}
+#pomo-anneau.repos circle{stroke:#ffc24b}
+#pomo-anneau.repos text{fill:#ffc24b}
 .menu-forme .mp-liste{grid-template-columns:repeat(3,minmax(0,1fr))}
 .balai{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(transparent,color-mix(in srgb,var(--acc) 8%,transparent),transparent);pointer-events:none;animation:balaye 4s linear infinite}
 @keyframes balaye{from{transform:translateY(-100%)}to{transform:translateY(400%)}}
@@ -170,6 +178,10 @@ body.compact .boutons{gap:6px}
 body.compact .bascule,body.compact .stop{padding:0 8px;letter-spacing:.5px}
 body.compact .bascule.web{display:grid;place-items:center;width:40px;padding:0;flex:none}
 body.compact .bascule.web svg{display:block}
+/* en mode compact, seul l'anneau du Pomodoro reste, et seulement quand un minuteur tourne */
+body.compact .anneaux:has(#pomo-anneau:not([style*=none])){display:block!important;top:0;height:calc(100% - 20px)}
+body.compact .anneaux>:not(#pomo-anneau){display:none}
+body.compact #pomo-anneau text{font-size:28px}
 body.compact .bascule.web span{display:none}
 .chrono{position:absolute;right:18px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:600 11px 'Chakra Petch',sans-serif;letter-spacing:2px;color:var(--titre)}
 .chrono b{font:700 20px 'JetBrains Mono','JetBrainsMono Nerd Font',monospace;letter-spacing:0;color:var(--etat)}

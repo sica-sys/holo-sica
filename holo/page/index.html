@@ -65,6 +65,11 @@
       <svg class="anneaux" viewBox="0 0 520 520" aria-hidden="true">
         <circle cx="260" cy="250" r="230" fill="none" stroke="#1e636a" stroke-width="1" stroke-dasharray="3 7"/>
         <circle id="arc" cx="260" cy="250" r="200" fill="none" stroke="var(--acc)" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="380 1260"/>
+        <g id="pomo-anneau" style="display:none">
+          <circle class="fond" cx="260" cy="250" r="198"/>
+          <circle id="pomo-reste" cx="260" cy="250" r="198" transform="rotate(-90 260 250)"/>
+          <text id="pomo-texte" x="260" y="34" text-anchor="middle"></text>
+        </g>
         <path d="M40 250H10M480 250h30M260 20V0" stroke="#29868e" stroke-width="1.5"/>
         <circle cx="40" cy="250" r="5" fill="none" stroke="var(--acc)" stroke-width="1.5"/><circle cx="480" cy="250" r="5" fill="none" stroke="var(--acc)" stroke-width="1.5"/>
       </svg>
