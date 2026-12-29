@@ -5,19 +5,7 @@ Tu lui écris (ou tu lui dictes), il répond avec l'IA de ton choix et lit sa r�
 
 ![Holo avec la forme Cercle, en train de parler](captures/cercle.png)
 
-![La forme Cercle : à l'écoute, réfléchit, parle, en veille](captures/cercle-etats.png)
-
-![Holo avec la forme Tourbillon, en train de parler](captures/tourbillon.png)
-
-![La forme Tourbillon : à l'écoute, réfléchit, parle, en veille](captures/tourbillon-etats.png)
-
-![La mémoire en graphe, dans les réglages](captures/memoire.png)
-
-![Holo en mode bureau](captures/bureau.png)
-
-![Holo en mode compact : à l'écoute, réfléchit, parle](captures/compact.png)
-
-*Captures faites avec des données d'exemple.*
+[Voir les autres captures](captures/) (Tourbillon, mémoire, mode bureau, mode compact). Elles sont faites avec des données d'exemple.
 
 ## Ce qu'il sait faire
 
