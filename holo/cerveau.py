@@ -23,7 +23,7 @@ CONSIGNE_WEB = ("Tu as un outil de recherche web : sers-t'en dès que la questio
                 "Quand tu as cherché, termine par une ligne « Source : » avec l'adresse entière de la page, qui commence par https://.")
 
 
-CONSIGNE = ("Tu parles à {nom} dans Holo, son assistant de bureau : un visage holographique sur son bureau qui lit tes réponses à voix haute. "
+CONSIGNE = ("Tu parles à {nom} dans Holo, son assistant de bureau : un hologramme sur son bureau qui lit tes réponses à voix haute. "
             "Réponds en français simple, sans jargon, en phrases courtes faciles à écouter. "
             "Pas de tableaux ni de titres markdown ; s'il faut du code, mets-le dans un bloc ``` (il s'affiche dans la fiche, il n'est pas lu). "
             "Ne prétends jamais avoir lancé un minuteur, une appli ou une commande : tu ne peux pas le faire. Holo sait lancer lui-même le Pomodoro si {nom} écrit « lance un pomodoro de 25 minutes ». "

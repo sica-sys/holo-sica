@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""🤖 Holo : un assistant de bureau avec un visage holographique 3D (maillage MediaPipe) à qui on écrit.
+"""🤖 Holo : un assistant de bureau en hologramme, à qui on écrit.
 
 - Réglages : ~/.config/holo/config.json (prénom, ville, dossiers, modèles…), voir config.exemple.json.
 - Cerveau au choix (bouton en bas) : modèles gratuits (Ollama sur le PC, Hermes) ou Claude (Claude Code, utilise ton forfait).
   Claude garde le fil grâce à --resume ; Hermes reçoit les derniers échanges avec chaque question.
-  Depuis le visage, Claude peut seulement LIRE et CHERCHER (aucune modification, aucune commande).
+  Depuis Holo, Claude peut seulement LIRE et CHERCHER (aucune modification, aucune commande).
 - Voix : Voicebox (http://127.0.0.1:17493, /generate/stream), activable / désactivable.
 - La page (dossier page/) s'affiche dans une fenêtre WebKitGTK ; elle envoie ses clics à « message », on lui répond avec « envoyer ».
 - Ce fichier ne garde que la fenêtre, les messages et l'état. Le reste : cerveau.py (IA), voix.py, bureau.py, saisie.py, fichiers.py, memoire.py, config.py.
@@ -27,7 +27,7 @@ from voix import Voix
 GLib.set_prgname("assistant-hud")
 memoire.ajouter_sujets(CONFIG.get("sujets"))
 ETAT = os.path.expanduser("~/.local/state/assistant-hud.json")
-FORMES = ("visage", "tourbillon", "cercle")   # ce qui apparaît au centre (menu FORME, dessinées par page/visage.js et page/formes.js)
+FORMES = ("cercle", "tourbillon") + (("visage",) if CONFIG["visage"] else ())   # ce qui apparaît au centre (menu FORME, dessinées par page/visage.js et page/formes.js)
 
 
 def lire_etat():
@@ -165,7 +165,7 @@ class Assistant(Cerveau, Voix, Bureau, Saisie, Barre):
 
     def envoyer_config(self):
         self.envoyer(type="config", voix=self.etat["voix"], couleur=couleur_cava(), journal=self.etat["journal"][-60:],
-                     conversation=(self.etat.get("claude") or "")[:8], perso=self.etat.get("perso", "calme"), forme=self.etat.get("forme", "visage"))
+                     conversation=(self.etat.get("claude") or "")[:8], perso=self.etat.get("perso", "calme"), forme=self.etat.get("forme", FORMES[0]), visage=bool(CONFIG["visage"]))
 
     def envoyer_souvenirs(self):
         """tout ce que Holo a retenu, pour la page RÉGLAGES (graphe, historique, effacement)."""

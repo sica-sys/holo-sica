@@ -14,6 +14,7 @@ DEFAUT = {   # tout ce qui change d'une personne à l'autre ; ~/.config/holo/con
     "voicebox": "http://127.0.0.1:17493",          # voix (Voicebox) ; laisse tel quel si tu ne l'as pas
     "profil_voix": "",                             # id de la voix préférée (sinon la première)
     "piper": {"dossier": "~/.local/share/piper-voices", "python": "", "voix": {}},   # voix Piper : marche sans Voicebox (voir le README)
+    "visage": False,                               # true = ajoute la forme Visage au menu FORME (en préparation)
     "sujets": {},                                  # sujets en plus pour le graphe de la mémoire : {"Cuisine": "recette|gateau|four"}
     "langue": "fr",
     "dictee_modele": "small",                      # modèle faster-whisper pour DICTER

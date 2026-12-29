@@ -127,7 +127,7 @@
 
   /* ---------- branchement sur VISAGE ---------- */
   const DESSINS = { tourbillon, cercle }, dessinerVisage = VISAGE.dessiner;
-  VISAGE.forme = 'visage'; VISAGE.formeAvant = 'visage'; VISAGE.passage = -1e9;
+  VISAGE.forme = 'cercle'; VISAGE.formeAvant = 'cercle'; VISAGE.passage = -1e9;
   VISAGE.poserForme = function (nom) { if (nom === 'visage' || DESSINS[nom]) this.forme = this.formeAvant = nom; };   // au démarrage : sans fondu
   VISAGE.choisirForme = function (nom) { if (nom === this.forme || (nom !== 'visage' && !DESSINS[nom])) return; this.formeAvant = this.forme; this.forme = nom; this.passage = performance.now(); };
   VISAGE.dessiner = function (t) {

@@ -270,7 +270,7 @@
           }
           $('s-conv').textContent = d.conversation || 'nouvelle';
           if (d.perso) appliquerPerso(d.perso, false);
-          appliquerForme(d.forme, false);
+          listerFormes(d.visage); appliquerForme(d.forme, false);
           $('fiche').hidden = true; enCours = null;
           if (d.journal && d.journal.length) { $('journal').innerHTML = ''; d.journal.forEach(ajouter); } else journalVide();
           if (!sysLignes.length) sys('prêt');
@@ -399,11 +399,15 @@
   addEventListener('click', e => { if (!$('menu-perso').hidden && !$('menu-perso').contains(e.target) && !$('n-perso').contains(e.target)) menuPerso(false); });
   /* ---------- forme au centre : visage, tourbillon ou cercle (formes.js) ---------- */
   const FORMES = [
-    { id: 'visage', nom: 'Visage', ico: '☻', desc: 'La tête en fils de fer, avec son cerveau et ses expressions.' },
-    { id: 'tourbillon', nom: 'Tourbillon', ico: '✺', desc: 'Un anneau d’étincelles qui jaillissent quand il parle.' },
     { id: 'cercle', nom: 'Cercle', ico: '◉', desc: 'Un voile de lumière autour d’une planète, qui devient galaxie en veille.' },
+    { id: 'tourbillon', nom: 'Tourbillon', ico: '✺', desc: 'Un anneau d’étincelles qui jaillissent quand il parle.' },
   ];
-  $('mf-liste').innerHTML = FORMES.map(f => `<button class="mp-choix" data-id="${f.id}"><span class="ico" aria-hidden="true">${f.ico}</span><b>${f.nom.toUpperCase()}</b><span>${f.desc}</span></button>`).join('');
+  const FORME_VISAGE = { id: 'visage', nom: 'Visage', ico: '☻', desc: 'La tête en fils de fer, avec son cerveau et ses expressions.' };   // seulement si « visage » est à true dans la config
+  function listerFormes(visage) {
+    if (visage && !FORMES.includes(FORME_VISAGE)) FORMES.push(FORME_VISAGE);
+    $('mf-liste').innerHTML = FORMES.map(f => `<button class="mp-choix" data-id="${f.id}"><span class="ico" aria-hidden="true">${f.ico}</span><b>${f.nom.toUpperCase()}</b><span>${f.desc}</span></button>`).join('');
+  }
+  listerFormes(false);
   function menuForme(on) { $('menu-forme').hidden = !on; $('n-forme').setAttribute('aria-expanded', on); if (on) ($('mf-liste').querySelector('.actif') || $('mf-liste').firstChild).focus(); }
   function appliquerForme(id, choisie) {   // choisie = par toi (fondu + mémorisée) ; sinon c'est le réglage relu au démarrage
     const f = FORMES.find(x => x.id === id) || FORMES[0];

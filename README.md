@@ -1,13 +1,15 @@
 # Holo
 
-Un assistant de bureau pour Linux (Wayland) avec un **visage holographique en 3D** qui parle, réfléchit et réagit.
+Un assistant de bureau pour Linux (Wayland) en **hologramme animé**, qui parle, réfléchit et réagit.
 Tu lui écris (ou tu lui dictes), il répond avec l'IA de ton choix et lit sa réponse à voix haute.
-
-![Holo en conversation](captures/conversation.png)
 
 ![Holo avec la forme Cercle, en train de parler](captures/cercle.png)
 
 ![La forme Cercle : à l'écoute, réfléchit, parle, en veille](captures/cercle-etats.png)
+
+![Holo avec la forme Tourbillon, en train de parler](captures/tourbillon.png)
+
+![La forme Tourbillon : à l'écoute, réfléchit, parle, en veille](captures/tourbillon-etats.png)
 
 ![La mémoire en graphe, dans les réglages](captures/memoire.png)
 
@@ -19,10 +21,8 @@ Tu lui écris (ou tu lui dictes), il répond avec l'IA de ton choix et lit sa r�
 
 ## Ce qu'il sait faire
 
-- **Visage 3D** : maillage de 1 833 points (d'après MediaPipe), 8 émotions façon FACS, regard qui suit la souris, bouche qui bouge avec la voix.
-- **3 formes au choix** (bouton FORME, ou double-clic au centre) : **Visage**, **Tourbillon** (un anneau d'étincelles qui jaillissent avec la voix) et **Cercle** (un voile de lumière autour d'une planète, qui devient galaxie en veille).
-- **Cerveau holographique** : un vrai modèle de cerveau en points lumineux, qui « respire » lentement ; des neurones s'allument comme un graphe quand il réfléchit.
-- **5 personnalités** : Calme, Prof, Copain, Coach, Taquin. Chacune a son ton et ses propres mouvements de tête.
+- **2 hologrammes au choix** (bouton FORME, ou double-clic au centre) : **Cercle**, un voile de lumière autour d'une planète, qui devient galaxie en veille, et **Tourbillon**, un anneau d'étincelles qui jaillissent avec la voix.
+- **5 personnalités** : Calme, Prof, Copain, Coach, Taquin. Chacune a son ton et son rythme.
 - **IA au choix** : modèles gratuits sur ton PC (Ollama), Hermes, ou Claude (Claude Code).
 - **Interrupteur WEB** : Hermes peut chercher sur Internet et donner l'adresse de sa source (un clic l'ouvre dans ton navigateur). Toujours éteint à l'ouverture.
 - **Voix** : lecture à voix haute avec [Piper](https://github.com/OHF-Voice/piper1-gpl) (léger, rapide, rien à garder ouvert) ou [Voicebox](https://github.com/jamiepine/voicebox) (voix plus riches, plus lentes sans carte graphique). RÉPÉTER rejoue la réponse tout de suite ; **dictée** avec faster-whisper.
@@ -30,8 +30,7 @@ Tu lui écris (ou tu lui dictes), il répond avec l'IA de ton choix et lit sa r�
 - **VISION** : Holo lit, en lecture seule, la fenêtre que tu choisis (grâce à l'accessibilité, avec Touchpoint).
 - **Icône dans la barre** : tant que Holo est ouvert, sa planète apparaît avec les autres icônes ; fermer la fenêtre le laisse en arrière-plan, et seul « Quitter Holo » dans son menu l'arrête (paquet `gir1.2-ayatanaappindicator3-0.1`, facultatif).
 - **Actions** : joindre un fichier (bouton ou glisser-déposer ; les IA gratuites reçoivent le contenu des fichiers texte, Claude les ouvre lui-même), envoyer le texte surligné, faire une capture d'écran (Holo se cache pendant la sélection).
-- **Mode compact** : une petite tête dans un coin de l'écran, visible sur tous les bureaux, avec un bouton micro et le logo planète qui tourne plus vite quand Holo réfléchit.
-- Mise en veille en forme de planète.
+- **Mode compact** : un petit hologramme dans un coin de l'écran, visible sur tous les bureaux, avec un bouton micro et le logo planète qui tourne plus vite quand Holo réfléchit.
 - Réglages (roue dentée) : la mémoire en graphe cliquable (sujets, questions, notes de Hermes), l'historique, et l'effacement à la carte. Le tri par sujet se fait sur le PC, sans IA ; tu peux ajouter tes sujets dans la config (rubrique `sujets`). Effacer une question enlève aussi la copie que Hermes en garde ; Claude Code, lui, garde ses propres conversations dans `~/.claude`.
 
 ## Installation
@@ -131,7 +130,7 @@ Python et la page se parlent par petits messages : la page appelle `vers({type: 
 
 ## Crédits et licences
 
-Le code de Holo est sous licence **GPL-3.0** (voir [`LICENSE`](LICENSE)). Il contient aussi :
+Le code de Holo est sous licence **GPL-3.0** (voir [`LICENSE`](LICENSE)). Il contient aussi (les deux premiers servent à une forme en préparation, désactivée) :
 
 - **Maillage du visage** : MediaPipe Face Mesh, © Google, licence Apache 2.0 ([`licences/Apache-2.0-MediaPipe.txt`](licences/Apache-2.0-MediaPipe.txt)). Maillage subdivisé et animé pour Holo.
 - **Modèle du cerveau** : « Human Brain » par **3DRT Studios** (https://sketchfab.com/3d-models/human-brain-7a27c17fd6c0488bb31ab093236a47fb), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), obtenu via NIH 3D (https://3d.nih.gov/entries/3DPX-021160). Converti en points et en fils pour Holo.

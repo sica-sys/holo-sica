@@ -50,7 +50,7 @@ cat > "$BUREAU" <<DESK
 [Desktop Entry]
 Type=Application
 Name=Holo
-Comment=Assistant de bureau avec un visage holographique
+Comment=Assistant de bureau holographique
 Exec=$BIN
 Icon=assistant-hud
 StartupWMClass=assistant-hud
